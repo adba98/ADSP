@@ -1,182 +1,169 @@
 package org.adsp.gui;
 
-import org.adsp.patterns.collections.Visitor.OrderVisitor;
+import org.adsp.patterns.structural.Adapter.Customer;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 
 public class FrameUI extends JFrame {
-    public static final String GET_TOTAL = "Get Total";
-    public static final String CREATE_ORDER = "Create Order";
+    public static final String newline = "\n";
+    public static final String VALIDATE = "Validate";
     public static final String EXIT = "Exit";
-    public static final String CA_ORDER = "California Order";
-    public static final String NON_CA_ORDER = "Non-California Order";
-    public static final String OVERSEAS_ORDER = "Overseas Order";
 
-    private JComboBox<String> cmbOrderType;
-    private JTextField txtOrderAmount, txtAdditionalTax, txtAdditionalSH;
-    private JLabel lblOrderType, lblOrderAmount;
-    private JLabel lblAdditionalTax, lblAdditionalSH;
-    private JLabel lblTotal, lblTotalValue;
+    private JComboBox<String> cmbAddressType;
+    private JTextField txtCustomerName, txtAddress, txtZip, txtState;
+    private JLabel lblCustomerName, lblAddress;
+    private JLabel lblZip, lblState, lblType;
+    private JLabel lblResult, lblResultValue;
 
-    JButton getTotalButton, createOrderButton, exitButton;
-
-    private final OrderVisitor objVisitor;
+    JButton validateButton, exitButton;
 
     public FrameUI() {
-        super("Visitor Pattern - Example");
-        objVisitor = new OrderVisitor();
+        super("Adapter Pattern - Example");
         initComponents();
         setupLayout();
     }
 
     private void initComponents() {
-        cmbOrderType = new JComboBox<>();
-        cmbOrderType.addItem(CA_ORDER);
-        cmbOrderType.addItem(NON_CA_ORDER);
-        cmbOrderType.addItem(OVERSEAS_ORDER);
+        cmbAddressType = new JComboBox();
+        cmbAddressType.addItem(Customer.US);
+        cmbAddressType.addItem(Customer.CANADA);
 
-        txtOrderAmount = new JTextField(10);
-        txtAdditionalTax = new JTextField(10);
-        txtAdditionalSH = new JTextField(10);
+        txtCustomerName = new JTextField(20);
+        txtAddress = new JTextField(20);
+        txtZip = new JTextField(10);
+        txtState = new JTextField(10);
 
-        lblOrderType = new JLabel("Order Type:");
-        lblOrderAmount = new JLabel("Order Amount:");
-        lblAdditionalTax = new JLabel("Additional Tax(CA Orders Only):");
-        lblAdditionalSH = new JLabel("Additional S & H(Overseas Orders Only):");
-        lblTotal = new JLabel("Result:");
-        lblTotalValue = new JLabel("Click Create or GetTotal Button");
+        lblCustomerName = new JLabel("Customer Name:");
+        lblAddress = new JLabel("Address:");
+        lblZip = new JLabel("Zip/PostalCode:");
+        lblState = new JLabel("State/Province:");
+        lblType = new JLabel("Address Type:");
+        lblResult = new JLabel("Result:");
+        lblResultValue = new JLabel("Click the Validate Button");
 
-        getTotalButton = new JButton(GET_TOTAL);
-        getTotalButton.setMnemonic(KeyEvent.VK_G);
+        validateButton = new JButton(FrameUI.VALIDATE);
+        validateButton.setMnemonic(KeyEvent.VK_V);
 
-        createOrderButton = new JButton(CREATE_ORDER);
-        getTotalButton.setMnemonic(KeyEvent.VK_C);
-
-        exitButton = new JButton(EXIT);
+        exitButton = new JButton(FrameUI.EXIT);
         exitButton.setMnemonic(KeyEvent.VK_X);
 
         ButtonHandler objButtonHandler = new ButtonHandler(this);
-        getTotalButton.addActionListener(objButtonHandler);
-        createOrderButton.addActionListener(objButtonHandler);
+        validateButton.addActionListener(objButtonHandler);
         exitButton.addActionListener(objButtonHandler);
     }
 
     private void setupLayout() {
-        JPanel buttonPanel = new JPanel();
-        JPanel panel = new JPanel();
-        GridBagLayout gridbag2 = new GridBagLayout();
-        panel.setLayout(gridbag2);
-        GridBagConstraints gbc2 = new GridBagConstraints();
-        panel.add(getTotalButton);
-        panel.add(createOrderButton);
-        panel.add(exitButton);
-        gbc2.anchor = GridBagConstraints.EAST;
-        gbc2.gridx = 0;
-        gbc2.gridy = 0;
-        gridbag2.setConstraints(createOrderButton, gbc2);
-        gbc2.gridx = 1;
-        gbc2.gridy = 0;
-        gridbag2.setConstraints(getTotalButton, gbc2);
-        gbc2.gridx = 2;
-        gbc2.gridy = 0;
-        gridbag2.setConstraints(exitButton, gbc2);
-
+        JPanel UIPanel = new JPanel();
         GridBagLayout gridbag = new GridBagLayout();
-        buttonPanel.setLayout(gridbag);
+        UIPanel.setLayout(gridbag);
         GridBagConstraints gbc = new GridBagConstraints();
 
-        buttonPanel.add(lblOrderType);
-        buttonPanel.add(cmbOrderType);
-        buttonPanel.add(lblOrderAmount);
-        buttonPanel.add(txtOrderAmount);
-        buttonPanel.add(lblAdditionalTax);
-        buttonPanel.add(txtAdditionalTax);
-        buttonPanel.add(lblAdditionalSH);
-        buttonPanel.add(txtAdditionalSH);
-        buttonPanel.add(lblTotal);
-        buttonPanel.add(lblTotalValue);
+        UIPanel.add(lblCustomerName);
+        UIPanel.add(txtCustomerName);
+        UIPanel.add(lblAddress);
+        UIPanel.add(txtAddress);
+        UIPanel.add(lblZip);
+        UIPanel.add(txtZip);
+        UIPanel.add(lblState);
+        UIPanel.add(txtState);
+        UIPanel.add(lblType);
+        UIPanel.add(cmbAddressType);
+        UIPanel.add(lblResult);
+        UIPanel.add(lblResultValue);
 
-        gbc.insets = new Insets(5, 5, 5, 5);
+        UIPanel.add(validateButton);
+        UIPanel.add(exitButton);
 
-        gbc.anchor = GridBagConstraints.EAST;
+        gbc.insets.top = 5;
+        gbc.insets.bottom = 5;
+        gbc.insets.left = 5;
+        gbc.insets.right = 5;
+
+        gbc.anchor = GridBagConstraints.WEST;
         gbc.gridx = 0;
         gbc.gridy = 0;
-        gridbag.setConstraints(lblOrderType, gbc);
-        gbc.anchor = GridBagConstraints.WEST;
+        gridbag.setConstraints(lblCustomerName, gbc);
+
         gbc.gridx = 1;
         gbc.gridy = 0;
-        gridbag.setConstraints(cmbOrderType, gbc);
-
-        gbc.anchor = GridBagConstraints.EAST;
+        gridbag.setConstraints(txtCustomerName, gbc);
         gbc.gridx = 0;
         gbc.gridy = 1;
-        gridbag.setConstraints(lblOrderAmount, gbc);
-        gbc.anchor = GridBagConstraints.WEST;
+        gridbag.setConstraints(lblAddress, gbc);
         gbc.gridx = 1;
         gbc.gridy = 1;
-        gridbag.setConstraints(txtOrderAmount, gbc);
-
-        gbc.anchor = GridBagConstraints.EAST;
+        gridbag.setConstraints(txtAddress, gbc);
         gbc.gridx = 0;
         gbc.gridy = 2;
-        gridbag.setConstraints(lblAdditionalTax, gbc);
-        gbc.anchor = GridBagConstraints.WEST;
+        gridbag.setConstraints(lblZip, gbc);
         gbc.gridx = 1;
         gbc.gridy = 2;
-        gridbag.setConstraints(txtAdditionalTax, gbc);
-
-        gbc.anchor = GridBagConstraints.EAST;
+        gridbag.setConstraints(txtZip, gbc);
         gbc.gridx = 0;
         gbc.gridy = 3;
-        gridbag.setConstraints(lblAdditionalSH, gbc);
-        gbc.anchor = GridBagConstraints.WEST;
+        gridbag.setConstraints(lblState, gbc);
         gbc.gridx = 1;
         gbc.gridy = 3;
-        gridbag.setConstraints(txtAdditionalSH, gbc);
-
-        gbc.anchor = GridBagConstraints.EAST;
+        gridbag.setConstraints(txtState, gbc);
         gbc.gridx = 0;
         gbc.gridy = 4;
-        gridbag.setConstraints(lblTotal, gbc);
-        gbc.anchor = GridBagConstraints.WEST;
+        gridbag.setConstraints(lblType, gbc);
         gbc.gridx = 1;
         gbc.gridy = 4;
-        gridbag.setConstraints(lblTotalValue, gbc);
+        gridbag.setConstraints(cmbAddressType, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 5;
+        gridbag.setConstraints(lblResult, gbc);
+        gbc.gridx = 1;
+        gbc.gridy = 5;
+        gridbag.setConstraints(lblResultValue, gbc);
 
         gbc.insets.left = 2;
         gbc.insets.right = 2;
         gbc.insets.top = 40;
 
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.add(validateButton);
+        buttonPanel.add(exitButton);
+        UIPanel.add(buttonPanel);
+        gbc.gridx = 1;
+        gbc.gridy = 6;
+        gridbag.setConstraints(buttonPanel, gbc);
+
         Container contentPane = getContentPane();
+        contentPane.add(UIPanel, BorderLayout.CENTER);
 
-        contentPane.add(buttonPanel, BorderLayout.NORTH);
-        contentPane.add(panel, BorderLayout.CENTER);
-        pack();
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            SwingUtilities.updateComponentTreeUI(FrameUI.this);
+        } catch (Exception ex) {
+            System.out.println(ex);
+        }
     }
 
-    public void setTotalValue(String msg) {
-        lblTotalValue.setText(msg);
+    public String getCustomerName() {
+        return txtCustomerName.getText();
     }
 
-    public OrderVisitor getOrderVisitor() {
-        return objVisitor;
+    public String getAddress() {
+        return txtAddress.getText();
     }
 
-    public String getOrderType() {
-        return (String) cmbOrderType.getSelectedItem();
+    public String getZip() {
+        return txtZip.getText();
     }
 
-    public String getOrderAmount() {
-        return txtOrderAmount.getText();
+    public String getAddrState() {
+        return txtState.getText();
     }
 
-    public String getTax() {
-        return txtAdditionalTax.getText();
+    public String getAddressType() {
+        return (String) cmbAddressType.getSelectedItem();
     }
 
-    public String getSH() {
-        return txtAdditionalSH.getText();
+    public void setResultValue(String str) {
+        lblResultValue.setText(str);
     }
 }
