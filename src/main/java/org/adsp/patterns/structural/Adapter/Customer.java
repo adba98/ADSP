@@ -4,17 +4,21 @@ public class Customer {
     public static final String US = "US";
     public static final String CANADA = "Canada";
 
-    private final String address;
-    private final String name;
-    private final String zip, state, type;
+    private String address;
+    private String name;
+    private String zip, state, type;
 
-    public boolean isValidAddress() {
-
-        //get an appropriate address validator
-        AddressValidator validator = getValidator(type);
-
-        //Polymorphic call to validate the address
-        return validator.isValidAddress(address, zip, state);
+    public boolean isValidCustomerAddress() {
+        if (type.equals(Customer.US)) {
+            USAddress us = new USAddress();
+            return us.isValidAddress(address, zip, state);
+        }
+        if (type.equals(Customer.CANADA)) {
+            CAAddress objCAAddress = new CAAddress();
+            CAAddressAdapter adapter = new CAAddressAdapter(objCAAddress);
+            return adapter.isValidAddress(address, zip, state);
+        }
+        return true;
     }
 
     public Customer(String inp_name, String inp_address, String inp_zip, String inp_state, String inp_type) {
@@ -23,17 +27,5 @@ public class Customer {
         zip = inp_zip;
         state = inp_state;
         type = inp_type;
-    }
-
-    private AddressValidator getValidator(String custType) {
-        AddressValidator validator = null;
-
-        if (custType.equals(Customer.US)) {
-            validator = new USAddress();
-        }
-        if (type.equals(Customer.CANADA)) {
-            validator = new CAAddressAdapter();
-        }
-        return validator;
     }
 }

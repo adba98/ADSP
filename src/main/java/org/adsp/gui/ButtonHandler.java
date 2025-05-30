@@ -27,7 +27,7 @@ class ButtonHandler implements ActionListener {
 
             Customer objCustomer = new Customer(custName, address, zip, state, addressType);
 
-            if (objCustomer.isValidAddress()) {
+            if (objCustomer.isValidCustomerAddress()) {
                 validationResult = "Valid customer data";
             } else {
                 validationResult = "Invalid customer data";
