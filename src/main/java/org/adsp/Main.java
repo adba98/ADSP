@@ -1,31 +1,20 @@
 package org.adsp;
 
-import org.adsp.patterns.creational.AbstractFactory.*;
+import org.adsp.patterns.creational.Builder.*;
 
 public class Main {
-    private final BasicPokemon basic;
-    private final EvolvedPokemon evolved;
-
-    public Main(PokemonFactory factory) {
-        basic = factory.createBasicPokemon();
-        evolved = factory.createEvolvedPokemon();
-    }
-
-    public void play() {
-        basic.attack();
-        evolved.specialAttack();
-    }
 
     public static void main(String[] args) {
-        PokemonFactory fireFactory = new FirePokemonFactory();
-        PokemonFactory waterFactory = new WaterPokemonFactory();
+        PokemonDirector director = new PokemonDirector();
 
-        System.out.println("🔥 Fire Pokémon Team:");
-        Main fireTeam = new Main(fireFactory);
-        fireTeam.play();
+        PokemonBuilder pikachuBuilder = new PikachuBuilder();
+        director.setBuilder(pikachuBuilder);
+        Pokemon pikachu = director.buildPokemon();
+        System.out.println(pikachu);
 
-        System.out.println("\n💧 Water Pokémon Team:");
-        Main waterTeam = new Main(waterFactory);
-        waterTeam.play();
+        PokemonBuilder mewtwoBuilder = new MewtwoBuilder();
+        director.setBuilder(mewtwoBuilder);
+        Pokemon mewtwo = director.buildPokemon();
+        System.out.println(mewtwo);
     }
 }
