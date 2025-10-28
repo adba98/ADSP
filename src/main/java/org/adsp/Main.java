@@ -5,16 +5,22 @@ import org.adsp.patterns.creational.Builder.*;
 public class Main {
 
     public static void main(String[] args) {
-        PokemonDirector director = new PokemonDirector();
-
         PokemonBuilder pikachuBuilder = new PikachuBuilder();
-        director.setBuilder(pikachuBuilder);
-        Pokemon pikachu = director.buildPokemon();
+        pikachuBuilder.buildName();
+        pikachuBuilder.buildType();
+        pikachuBuilder.buildLevel();
+        pikachuBuilder.buildSpecialMove();
+        pikachuBuilder.buildLegendary();
+        Pokemon pikachu = pikachuBuilder.getPokemon();
         System.out.println(pikachu);
 
         PokemonBuilder mewtwoBuilder = new MewtwoBuilder();
-        director.setBuilder(mewtwoBuilder);
-        Pokemon mewtwo = director.buildPokemon();
+        mewtwoBuilder.buildName();
+        mewtwoBuilder.buildType();
+        mewtwoBuilder.buildLevel();
+        mewtwoBuilder.buildSpecialMove();
+        mewtwoBuilder.buildLegendary();
+        Pokemon mewtwo = mewtwoBuilder.getPokemon();
         System.out.println(mewtwo);
     }
 }
