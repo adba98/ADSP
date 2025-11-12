@@ -1,6 +1,6 @@
 package org.adsp.patterns.creational.Prototype;
 
-public class Pokemon implements Cloneable {
+public class Pokemon {
     private String name;
     private String type;
     private final Stats stats;
@@ -23,12 +23,7 @@ public class Pokemon implements Cloneable {
         name = s;
     }
 
-    @Override
     public Pokemon clone() {
-        try {
-            return (Pokemon) super.clone();
-        } catch (CloneNotSupportedException e) {
-            return null;
-        }
+        return new Pokemon(name, type, stats.getPower());
     }
 }

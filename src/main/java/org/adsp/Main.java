@@ -5,16 +5,14 @@ import org.adsp.patterns.creational.Prototype.Pokemon;
 public class Main {
 
     public static void main(String[] args) {
-        Pokemon pikachu = new Pokemon("Pikachu", "Electric", "Thunderbolt");
-        System.out.println("Original (initial): " + pikachu.getName() + " - " + pikachu.getStats().getPower());
+        Pokemon mew = new Pokemon("Mew", "Psychic", "Transform");
+        System.out.println("Original (initial): " + mew.getName() + " - " + mew.getStats().getPower());
 
-        Pokemon dittoCopy = pikachu.clone();
-        System.out.println("Clone (before change): " + dittoCopy.getName() + " - " + dittoCopy.getStats().getPower());
+        Pokemon mewtwo = mew.clone();
+        mewtwo.setName("Mewtwo");
+        mewtwo.getStats().setPower("Psystrike");
 
-        dittoCopy.setName("Ditto-Pikachu");
-        dittoCopy.getStats().setPower("Quick Attack");
-
-        System.out.println("Clone (after change): " + dittoCopy.getName() + " - " + dittoCopy.getStats().getPower());
-        System.out.println("Original (after clone modified): " + pikachu.getName() + " - " + pikachu.getStats().getPower());
+        System.out.println("Clone (after modification): " + mewtwo.getName() + " - " + mewtwo.getStats().getPower());
+        System.out.println("Original (after clone modified): " + mew.getName() + " - " + mew.getStats().getPower());
     }
 }
