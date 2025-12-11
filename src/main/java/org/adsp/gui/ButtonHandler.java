@@ -1,6 +1,6 @@
 package org.adsp.gui;
 
-import org.adsp.patterns.structural.Adapter.Customer;
+import org.adsp.patterns.structural.Facade.CustomerFacade;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -13,27 +13,42 @@ class ButtonHandler implements ActionListener {
     }
 
     public void actionPerformed(ActionEvent e) {
-        String validationResult;
+        String validateCheckResult;
 
         if (e.getActionCommand().equals(FrameUI.EXIT)) {
             System.exit(1);
         }
-        if (e.getActionCommand().equals(FrameUI.VALIDATE)) {
-            String custName = frame.getCustomerName();
-            String address = frame.getAddress();
-            String zip = frame.getZip();
-            String state = frame.getAddrState();
-            String addressType = frame.getAddressType();
-
-            Customer objCustomer = new Customer(custName, address, zip, state, addressType);
-
-            if (objCustomer.isValidCustomerAddress()) {
-                validationResult = "Valid customer data";
+        if (e.getActionCommand().equals(FrameUI.VALIDATE_SAVE)) {
+            CustomerFacade facade = getCustomerFacade();
+            boolean result = facade.saveCustomerData();
+            if (result) {
+                validateCheckResult = " Valid Customer Data: Data Saved Successfully ";
             } else {
-                validationResult = "Invalid customer data";
+                validateCheckResult = " Invalid Customer Data: Data Could Not Be Saved ";
             }
-
-            frame.setResultValue(validationResult);
+            frame.setResultDisplay(validateCheckResult);
         }
+    }
+
+    private CustomerFacade getCustomerFacade() {
+        String firstName = frame.getFirstName();
+        String lastName = frame.getLastName();
+        String address = frame.getAddress();
+        String city = frame.getCity();
+        String state = frame.getAddrState();
+        String cardType = frame.getCardType();
+        String cardNumber = frame.getCardNumber();
+        String cardExpDate = frame.getExpDate();
+
+        CustomerFacade facade = new CustomerFacade();
+        facade.setFName(firstName);
+        facade.setLName(lastName);
+        facade.setAddress(address);
+        facade.setCity(city);
+        facade.setState(state);
+        facade.setCardType(cardType);
+        facade.setCardNumber(cardNumber);
+        facade.setCardExpDate(cardExpDate);
+        return facade;
     }
 }

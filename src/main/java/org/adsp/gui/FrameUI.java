@@ -1,56 +1,67 @@
 package org.adsp.gui;
 
-import org.adsp.patterns.structural.Adapter.Customer;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 
 public class FrameUI extends JFrame {
-    public static final String newline = "\n";
-    public static final String VALIDATE = "Validate";
+    public static final String VALIDATE_SAVE = "Validate & Save";
     public static final String EXIT = "Exit";
+    public static final String VISA = "Visa";
+    public static final String DISCOVER = "Discover";
+    public static final String MASTER = "Master";
 
-    private JComboBox<String> cmbAddressType;
-    private JTextField txtCustomerName, txtAddress, txtZip, txtState;
-    private JLabel lblCustomerName, lblAddress;
-    private JLabel lblZip, lblState, lblType;
+    private JComboBox<String> cmbCardType;
+    private JTextField txtFirstName, txtLastName;
+    private JTextField txtAddress, txtCity, txtState;
+    private JTextField txtCardNumber, txtExpDate;
+
+    private JLabel lblCardType;
+    private JLabel lblFirstName, lblLastName;
+    private JLabel lblAddress, lblCity, lblState;
+    private JLabel lblCardNumber, lblExpDate;
     private JLabel lblResult, lblResultValue;
 
-    JButton validateButton, exitButton;
+    JButton validateSaveButton, exitButton;
 
     public FrameUI() {
-        super("Adapter Pattern - Example");
+        super("Facade Pattern - Example");
         initComponents();
         setupLayout();
     }
 
     private void initComponents() {
-        cmbAddressType = new JComboBox();
-        cmbAddressType.addItem(Customer.US);
-        cmbAddressType.addItem(Customer.CANADA);
+        cmbCardType = new JComboBox<>();
+        cmbCardType.addItem(FrameUI.VISA);
+        cmbCardType.addItem(FrameUI.MASTER);
+        cmbCardType.addItem(FrameUI.DISCOVER);
 
-        txtCustomerName = new JTextField(20);
+        txtFirstName = new JTextField(20);
+        txtLastName = new JTextField(20);
         txtAddress = new JTextField(20);
-        txtZip = new JTextField(10);
-        txtState = new JTextField(10);
+        txtCity = new JTextField(20);
+        txtState = new JTextField(20);
+        txtCardNumber = new JTextField(20);
+        txtExpDate = new JTextField(20);
 
-        lblCustomerName = new JLabel("Customer Name:");
+        lblCardType = new JLabel("Card Type:");
+        lblFirstName = new JLabel("First Name:");
+        lblLastName = new JLabel("Last Name:");
         lblAddress = new JLabel("Address:");
-        lblZip = new JLabel("Zip/PostalCode:");
-        lblState = new JLabel("State/Province:");
-        lblType = new JLabel("Address Type:");
+        lblCity = new JLabel("City:");
+        lblState = new JLabel("State:");
+        lblCardNumber = new JLabel("Card Number:");
+        lblExpDate = new JLabel("Exp Date:");
         lblResult = new JLabel("Result:");
-        lblResultValue = new JLabel("Click the Validate Button");
+        lblResultValue = new JLabel(" Please click on Validate & Save Button");
 
-        validateButton = new JButton(FrameUI.VALIDATE);
-        validateButton.setMnemonic(KeyEvent.VK_V);
-
-        exitButton = new JButton(FrameUI.EXIT);
+        validateSaveButton = new JButton(VALIDATE_SAVE);
+        validateSaveButton.setMnemonic(KeyEvent.VK_V);
+        exitButton = new JButton(EXIT);
         exitButton.setMnemonic(KeyEvent.VK_X);
 
         ButtonHandler objButtonHandler = new ButtonHandler(this);
-        validateButton.addActionListener(objButtonHandler);
+        validateSaveButton.addActionListener(objButtonHandler);
         exitButton.addActionListener(objButtonHandler);
     }
 
@@ -59,21 +70,28 @@ public class FrameUI extends JFrame {
         GridBagLayout gridbag = new GridBagLayout();
         UIPanel.setLayout(gridbag);
         GridBagConstraints gbc = new GridBagConstraints();
+        gbc.anchor = GridBagConstraints.WEST;
 
-        UIPanel.add(lblCustomerName);
-        UIPanel.add(txtCustomerName);
+        UIPanel.add(lblCardType);
+        UIPanel.add(cmbCardType);
+        UIPanel.add(lblFirstName);
+        UIPanel.add(txtFirstName);
+        UIPanel.add(lblLastName);
+        UIPanel.add(txtLastName);
         UIPanel.add(lblAddress);
         UIPanel.add(txtAddress);
-        UIPanel.add(lblZip);
-        UIPanel.add(txtZip);
+        UIPanel.add(lblCity);
+        UIPanel.add(txtCity);
         UIPanel.add(lblState);
         UIPanel.add(txtState);
-        UIPanel.add(lblType);
-        UIPanel.add(cmbAddressType);
+        UIPanel.add(lblCardNumber);
+        UIPanel.add(txtCardNumber);
+        UIPanel.add(lblExpDate);
+        UIPanel.add(txtExpDate);
         UIPanel.add(lblResult);
         UIPanel.add(lblResultValue);
 
-        UIPanel.add(validateButton);
+        UIPanel.add(validateSaveButton);
         UIPanel.add(exitButton);
 
         gbc.insets.top = 5;
@@ -81,56 +99,75 @@ public class FrameUI extends JFrame {
         gbc.insets.left = 5;
         gbc.insets.right = 5;
 
-        gbc.anchor = GridBagConstraints.WEST;
         gbc.gridx = 0;
         gbc.gridy = 0;
-        gridbag.setConstraints(lblCustomerName, gbc);
-
+        gridbag.setConstraints(lblFirstName, gbc);
         gbc.gridx = 1;
         gbc.gridy = 0;
-        gridbag.setConstraints(txtCustomerName, gbc);
+        gridbag.setConstraints(txtFirstName, gbc);
         gbc.gridx = 0;
         gbc.gridy = 1;
+        gridbag.setConstraints(lblLastName, gbc);
+        gbc.gridx = 1;
+        gbc.gridy = 1;
+        gridbag.setConstraints(txtLastName, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 2;
         gridbag.setConstraints(lblAddress, gbc);
         gbc.gridx = 1;
-        gbc.gridy = 1;
+        gbc.gridy = 2;
         gridbag.setConstraints(txtAddress, gbc);
         gbc.gridx = 0;
-        gbc.gridy = 2;
-        gridbag.setConstraints(lblZip, gbc);
-        gbc.gridx = 1;
-        gbc.gridy = 2;
-        gridbag.setConstraints(txtZip, gbc);
-        gbc.gridx = 0;
         gbc.gridy = 3;
+        gridbag.setConstraints(lblCity, gbc);
+        gbc.gridx = 1;
+        gbc.gridy = 3;
+        gridbag.setConstraints(txtCity, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 4;
         gridbag.setConstraints(lblState, gbc);
         gbc.gridx = 1;
-        gbc.gridy = 3;
+        gbc.gridy = 4;
         gridbag.setConstraints(txtState, gbc);
-        gbc.gridx = 0;
-        gbc.gridy = 4;
-        gridbag.setConstraints(lblType, gbc);
-        gbc.gridx = 1;
-        gbc.gridy = 4;
-        gridbag.setConstraints(cmbAddressType, gbc);
+
         gbc.gridx = 0;
         gbc.gridy = 5;
+        gridbag.setConstraints(lblCardType, gbc);
+        gbc.gridx = 1;
+        gbc.gridy = 5;
+        gridbag.setConstraints(cmbCardType, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 6;
+        gridbag.setConstraints(lblCardNumber, gbc);
+        gbc.gridx = 1;
+        gbc.gridy = 6;
+        gridbag.setConstraints(txtCardNumber, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 7;
+        gridbag.setConstraints(lblExpDate, gbc);
+        gbc.gridx = 1;
+        gbc.gridy = 7;
+        gridbag.setConstraints(txtExpDate, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 8;
         gridbag.setConstraints(lblResult, gbc);
         gbc.gridx = 1;
-        gbc.gridy = 5;
+        gbc.gridy = 8;
         gridbag.setConstraints(lblResultValue, gbc);
 
         gbc.insets.left = 2;
         gbc.insets.right = 2;
         gbc.insets.top = 40;
-
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.add(validateButton);
-        buttonPanel.add(exitButton);
-        UIPanel.add(buttonPanel);
+        gbc.anchor = GridBagConstraints.EAST;
+        gbc.gridx = 0;
+        gbc.gridy = 10;
+        gridbag.setConstraints(validateSaveButton, gbc);
+        gbc.anchor = GridBagConstraints.WEST;
         gbc.gridx = 1;
-        gbc.gridy = 6;
-        gridbag.setConstraints(buttonPanel, gbc);
+        gbc.gridy = 10;
+        gridbag.setConstraints(exitButton, gbc);
 
         Container contentPane = getContentPane();
         contentPane.add(UIPanel, BorderLayout.CENTER);
@@ -143,27 +180,39 @@ public class FrameUI extends JFrame {
         }
     }
 
-    public String getCustomerName() {
-        return txtCustomerName.getText();
+    public String getFirstName() {
+        return txtFirstName.getText();
+    }
+
+    public String getLastName() {
+        return txtLastName.getText();
     }
 
     public String getAddress() {
         return txtAddress.getText();
     }
 
-    public String getZip() {
-        return txtZip.getText();
+    public String getCity() {
+        return txtCity.getText();
     }
 
     public String getAddrState() {
         return txtState.getText();
     }
 
-    public String getAddressType() {
-        return (String) cmbAddressType.getSelectedItem();
+    public String getCardNumber() {
+        return txtCardNumber.getText();
     }
 
-    public void setResultValue(String str) {
-        lblResultValue.setText(str);
+    public String getExpDate() {
+        return txtExpDate.getText();
+    }
+
+    public String getCardType() {
+        return (String) cmbCardType.getSelectedItem();
+    }
+
+    public void setResultDisplay(String msg) {
+        lblResultValue.setText(msg);
     }
 }

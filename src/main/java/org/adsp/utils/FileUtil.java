@@ -4,17 +4,27 @@ import java.io.*;
 import java.util.Vector;
 
 public class FileUtil {
-    public void writeToFile(String fileName, String dataLine, boolean isAppendMode, boolean isNewLine) {
+    DataOutputStream dos;
+
+    public boolean writeToFile(String fileName, String dataLine, boolean isAppendMode, boolean isNewLine) {
         if (isNewLine) {
             dataLine = "\n" + dataLine;
         }
         try {
-            DataOutputStream dos = new DataOutputStream(new FileOutputStream(fileName, isAppendMode));
+            File outFile = new File(fileName);
+            if (isAppendMode) {
+                dos = new DataOutputStream(new FileOutputStream(fileName, true));
+            } else {
+                dos = new DataOutputStream(new FileOutputStream(outFile));
+            }
             dos.writeBytes(dataLine);
             dos.close();
+        } catch (FileNotFoundException ex) {
+            return (false);
         } catch (IOException ex) {
-            ex.printStackTrace();
+            return (false);
         }
+        return (true);
     }
 
     public Vector<String> fileToVector(String fileName) {
