@@ -1,18 +1,14 @@
 package org.adsp;
 
-import org.adsp.gui.FrameUI;
-
-import javax.swing.*;
-import java.awt.*;
+import org.adsp.patterns.structural.Proxy.Virtual.IDEOperation;
+import org.adsp.patterns.structural.Proxy.Virtual.ProxyProcessor;
 
 public class Main {
 
     public static void main(String[] args) {
-        EventQueue.invokeLater(() -> {
-            JFrame frame = new FrameUI();
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.setSize(500, 450);
-            frame.setVisible(true);
-        });
+        IDEOperation IDE = new ProxyProcessor();
+        IDE.compile("test.java");
+        IDE.run("test.class");
+        IDE.generateDocs("test.java");
     }
 }
