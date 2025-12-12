@@ -1,14 +1,17 @@
 package org.adsp;
 
-import org.adsp.patterns.structural.Proxy.Virtual.IDEOperation;
-import org.adsp.patterns.structural.Proxy.Virtual.ProxyProcessor;
+import org.adsp.patterns.structural.Proxy.Counting.OrderIF;
+import org.adsp.patterns.structural.Proxy.Counting.OrderProxy;
+
+import java.util.Vector;
 
 public class Main {
 
     public static void main(String[] args) {
-        IDEOperation IDE = new ProxyProcessor();
-        IDE.compile("test.java");
-        IDE.run("test.class");
-        IDE.generateDocs("test.java");
+        OrderIF order = new OrderProxy();
+        Vector<String> v = order.getAllOrders();
+        v = order.getAllOrders();
+        v = order.getAllOrders();
+        v = order.getAllOrders();
     }
 }
