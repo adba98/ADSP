@@ -5,172 +5,134 @@ import java.awt.*;
 import java.awt.event.KeyEvent;
 
 public class FrameUI extends JFrame {
-    public static final String VALIDATE_SAVE = "Validate & Save";
+    public static final String UPLOAD = "Upload";
+    public static final String DOWNLOAD = "Download";
+    public static final String DELETE = "Delete";
     public static final String EXIT = "Exit";
-    public static final String VISA = "Visa";
-    public static final String DISCOVER = "Discover";
-    public static final String MASTER = "Master";
 
-    private JComboBox<String> cmbCardType;
-    private JTextField txtFirstName, txtLastName;
-    private JTextField txtAddress, txtCity, txtState;
-    private JTextField txtCardNumber, txtExpDate;
+    public JList<String> localList;
+    public JList<String> remoteList;
+    public DefaultListModel<String> defLocalList, defRemoteList;
+    private JButton btnUpload;
+    private JButton btnDownload;
+    private JButton btnDelete;
+    private JButton exitButton;
 
-    private JLabel lblCardType;
-    private JLabel lblFirstName, lblLastName;
-    private JLabel lblAddress, lblCity, lblState;
-    private JLabel lblCardNumber, lblExpDate;
-    private JLabel lblResult, lblResultValue;
+    JScrollPane spLocalList, spRemoteList;
+    JLabel lblLocalList, lblRemoteList,lblSpacer;
 
-    JButton validateSaveButton, exitButton;
 
     public FrameUI() {
-        super("Facade Pattern - Example");
+        super("Command Pattern - Example");
         initComponents();
         setupLayout();
     }
 
     private void initComponents() {
-        cmbCardType = new JComboBox<>();
-        cmbCardType.addItem(FrameUI.VISA);
-        cmbCardType.addItem(FrameUI.MASTER);
-        cmbCardType.addItem(FrameUI.DISCOVER);
+        defLocalList = new DefaultListModel<>();
+        defRemoteList = new DefaultListModel<>();
+        localList = new JList<>(defLocalList);
+        remoteList = new JList<>(defRemoteList);
 
-        txtFirstName = new JTextField(20);
-        txtLastName = new JTextField(20);
-        txtAddress = new JTextField(20);
-        txtCity = new JTextField(20);
-        txtState = new JTextField(20);
-        txtCardNumber = new JTextField(20);
-        txtExpDate = new JTextField(20);
+        localList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        localList.setSelectedIndex(-1);
+        spLocalList = new JScrollPane(localList);
 
-        lblCardType = new JLabel("Card Type:");
-        lblFirstName = new JLabel("First Name:");
-        lblLastName = new JLabel("Last Name:");
-        lblAddress = new JLabel("Address:");
-        lblCity = new JLabel("City:");
-        lblState = new JLabel("State:");
-        lblCardNumber = new JLabel("Card Number:");
-        lblExpDate = new JLabel("Exp Date:");
-        lblResult = new JLabel("Result:");
-        lblResultValue = new JLabel(" Please click on Validate & Save Button");
+        remoteList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        remoteList.setSelectedIndex(-1);
+        spRemoteList = new JScrollPane(remoteList);
 
-        validateSaveButton = new JButton(VALIDATE_SAVE);
-        validateSaveButton.setMnemonic(KeyEvent.VK_V);
-        exitButton = new JButton(EXIT);
+        lblLocalList = new JLabel("Local List:");
+        lblRemoteList = new JLabel("Remote List:");
+        lblSpacer = new JLabel("         ");
+
+        btnUpload = new JButton(FrameUI.UPLOAD);
+        btnUpload.setMnemonic(KeyEvent.VK_U);
+        btnDownload = new JButton(FrameUI.DOWNLOAD);
+        btnDownload.setMnemonic(KeyEvent.VK_N);
+        btnDelete = new JButton(FrameUI.DELETE);
+        btnDelete.setMnemonic(KeyEvent.VK_D);
+        exitButton = new JButton(FrameUI.EXIT);
         exitButton.setMnemonic(KeyEvent.VK_X);
 
-        ButtonHandler objButtonHandler = new ButtonHandler(this);
-        validateSaveButton.addActionListener(objButtonHandler);
+        ButtonHandler objButtonHandler = new ButtonHandler(localList, remoteList);
+        btnUpload.addActionListener(objButtonHandler);
+        btnDownload.addActionListener(objButtonHandler);
+        btnDelete.addActionListener(objButtonHandler);
         exitButton.addActionListener(objButtonHandler);
     }
 
     private void setupLayout() {
         JPanel UIPanel = new JPanel();
+
+        GridBagLayout gridbag2 = new GridBagLayout();
+        UIPanel.setLayout(gridbag2);
+        GridBagConstraints gbc2 = new GridBagConstraints();
+        UIPanel.add(lblLocalList);
+        UIPanel.add(lblRemoteList);
+        UIPanel.add(spLocalList);
+        UIPanel.add(spRemoteList);
+        UIPanel.add(lblSpacer);
+
+        gbc2.gridx = 0;
+        gbc2.gridy = 0;
+        gridbag2.setConstraints(lblLocalList, gbc2);
+        gbc2.gridx = 1;
+        gbc2.gridy = 0;
+        gridbag2.setConstraints(lblSpacer, gbc2);
+
+        gbc2.gridx = 5;
+        gbc2.gridy = 0;
+        gridbag2.setConstraints(lblRemoteList, gbc2);
+        gbc2.gridx = 0;
+        gbc2.gridy = 1;
+        gridbag2.setConstraints(spLocalList, gbc2);
+        gbc2.gridx = 5;
+        gbc2.gridy = 1;
+        gridbag2.setConstraints(spRemoteList, gbc2);
+
+        JPanel buttonPanel = new JPanel();
+
         GridBagLayout gridbag = new GridBagLayout();
-        UIPanel.setLayout(gridbag);
+        buttonPanel.setLayout(gridbag);
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.anchor = GridBagConstraints.WEST;
-
-        UIPanel.add(lblCardType);
-        UIPanel.add(cmbCardType);
-        UIPanel.add(lblFirstName);
-        UIPanel.add(txtFirstName);
-        UIPanel.add(lblLastName);
-        UIPanel.add(txtLastName);
-        UIPanel.add(lblAddress);
-        UIPanel.add(txtAddress);
-        UIPanel.add(lblCity);
-        UIPanel.add(txtCity);
-        UIPanel.add(lblState);
-        UIPanel.add(txtState);
-        UIPanel.add(lblCardNumber);
-        UIPanel.add(txtCardNumber);
-        UIPanel.add(lblExpDate);
-        UIPanel.add(txtExpDate);
-        UIPanel.add(lblResult);
-        UIPanel.add(lblResultValue);
-
-        UIPanel.add(validateSaveButton);
-        UIPanel.add(exitButton);
+        buttonPanel.add(UIPanel);
+        buttonPanel.add(btnUpload);
+        buttonPanel.add(btnDownload);
+        buttonPanel.add(btnDelete);
+        buttonPanel.add(exitButton);
 
         gbc.insets.top = 5;
         gbc.insets.bottom = 5;
         gbc.insets.left = 5;
         gbc.insets.right = 5;
 
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        gridbag.setConstraints(lblFirstName, gbc);
+        gbc.anchor = GridBagConstraints.WEST;
         gbc.gridx = 1;
         gbc.gridy = 0;
-        gridbag.setConstraints(txtFirstName, gbc);
+        gridbag.setConstraints(btnUpload, gbc);
+        gbc.gridx = 2;
+        gbc.gridy = 0;
+        gridbag.setConstraints(btnDownload, gbc);
+        gbc.gridx = 3;
+        gbc.gridy = 0;
+        gridbag.setConstraints(btnDelete, gbc);
+        gbc.gridx = 4;
+        gbc.gridy = 0;
+        gridbag.setConstraints(exitButton, gbc);
         gbc.gridx = 0;
         gbc.gridy = 1;
-        gridbag.setConstraints(lblLastName, gbc);
-        gbc.gridx = 1;
-        gbc.gridy = 1;
-        gridbag.setConstraints(txtLastName, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 2;
-        gridbag.setConstraints(lblAddress, gbc);
-        gbc.gridx = 1;
-        gbc.gridy = 2;
-        gridbag.setConstraints(txtAddress, gbc);
-        gbc.gridx = 0;
-        gbc.gridy = 3;
-        gridbag.setConstraints(lblCity, gbc);
-        gbc.gridx = 1;
-        gbc.gridy = 3;
-        gridbag.setConstraints(txtCity, gbc);
-        gbc.gridx = 0;
-        gbc.gridy = 4;
-        gridbag.setConstraints(lblState, gbc);
-        gbc.gridx = 1;
-        gbc.gridy = 4;
-        gridbag.setConstraints(txtState, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 5;
-        gridbag.setConstraints(lblCardType, gbc);
-        gbc.gridx = 1;
-        gbc.gridy = 5;
-        gridbag.setConstraints(cmbCardType, gbc);
-        gbc.gridx = 0;
-        gbc.gridy = 6;
-        gridbag.setConstraints(lblCardNumber, gbc);
-        gbc.gridx = 1;
-        gbc.gridy = 6;
-        gridbag.setConstraints(txtCardNumber, gbc);
-        gbc.gridx = 0;
-        gbc.gridy = 7;
-        gridbag.setConstraints(lblExpDate, gbc);
-        gbc.gridx = 1;
-        gbc.gridy = 7;
-        gridbag.setConstraints(txtExpDate, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 8;
-        gridbag.setConstraints(lblResult, gbc);
-        gbc.gridx = 1;
-        gbc.gridy = 8;
-        gridbag.setConstraints(lblResultValue, gbc);
-
+        gridbag.setConstraints(UIPanel, gbc);
+        gbc.anchor = GridBagConstraints.EAST;
         gbc.insets.left = 2;
         gbc.insets.right = 2;
         gbc.insets.top = 40;
-        gbc.anchor = GridBagConstraints.EAST;
-        gbc.gridx = 0;
-        gbc.gridy = 10;
-        gridbag.setConstraints(validateSaveButton, gbc);
-        gbc.anchor = GridBagConstraints.WEST;
-        gbc.gridx = 1;
-        gbc.gridy = 10;
-        gridbag.setConstraints(exitButton, gbc);
 
         Container contentPane = getContentPane();
         contentPane.add(UIPanel, BorderLayout.CENTER);
+        contentPane.add(buttonPanel, BorderLayout.SOUTH);
+
+        initialize();
 
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
@@ -180,39 +142,18 @@ public class FrameUI extends JFrame {
         }
     }
 
-    public String getFirstName() {
-        return txtFirstName.getText();
-    }
+    private void initialize() {
+        defLocalList.addElement("first.html");
+        defLocalList.addElement("second.html");
+        defLocalList.addElement("third.html");
+        defLocalList.addElement("fourth.html");
+        defLocalList.addElement("fifth.html");
+        defLocalList.addElement("Design Patterns 1.html");
 
-    public String getLastName() {
-        return txtLastName.getText();
-    }
-
-    public String getAddress() {
-        return txtAddress.getText();
-    }
-
-    public String getCity() {
-        return txtCity.getText();
-    }
-
-    public String getAddrState() {
-        return txtState.getText();
-    }
-
-    public String getCardNumber() {
-        return txtCardNumber.getText();
-    }
-
-    public String getExpDate() {
-        return txtExpDate.getText();
-    }
-
-    public String getCardType() {
-        return (String) cmbCardType.getSelectedItem();
-    }
-
-    public void setResultDisplay(String msg) {
-        lblResultValue.setText(msg);
+        defRemoteList.addElement("sixth.html");
+        defRemoteList.addElement("seventh.html");
+        defRemoteList.addElement("eighth.html");
+        defRemoteList.addElement("ninth.html");
+        defRemoteList.addElement("Design Patterns 2.html");
     }
 }

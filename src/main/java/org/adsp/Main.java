@@ -1,19 +1,18 @@
 package org.adsp;
 
-import org.adsp.patterns.structural.Bridge.*;
+import org.adsp.gui.FrameUI;
+
+import javax.swing.*;
+import java.awt.*;
 
 public class Main {
 
     public static void main(String[] args) {
-        //Create an appropriate implementer object
-        MessageLogger loggerF = new FileLogger();
-        MessageLogger loggerC = new ConsoleLogger();
-
-        //Choose required interface object and
-        // configure it with the implementer object
-        Message msgF = new EncryptedMessage(loggerF);
-        msgF.log("Testing encrypted message");
-        Message msgC = new TextMessage(loggerC);
-        msgC.log("Testing text message");
+        EventQueue.invokeLater(() -> {
+            JFrame frame = new FrameUI();
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setSize(450, 300);
+            frame.setVisible(true);
+        });
     }
 }

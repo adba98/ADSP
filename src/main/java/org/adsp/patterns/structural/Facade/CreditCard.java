@@ -17,13 +17,13 @@ public class CreditCard {
     }
 
     public boolean isValid() {
-        if (getCardType().equals(FrameUI.VISA)) {
+        if (getCardType().equals("VISA")) {
             return (getCardNumber().trim().length() == 16);
         }
-        if (getCardType().equals(FrameUI.DISCOVER)) {
+        if (getCardType().equals("DISCOVER")) {
             return (getCardNumber().trim().length() == 15);
         }
-        if (getCardType().equals(FrameUI.MASTER)) {
+        if (getCardType().equals("MASTER")) {
             return (getCardNumber().trim().length() == 16);
         }
         return false;
