@@ -1,5 +1,10 @@
 package org.adsp.gui;
 
+import org.adsp.patterns.behavioral.command.DeleteButton;
+import org.adsp.patterns.behavioral.command.DownloadButton;
+import org.adsp.patterns.behavioral.command.ExitButton;
+import org.adsp.patterns.behavioral.command.UploadButton;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
@@ -10,17 +15,16 @@ public class FrameUI extends JFrame {
     public static final String DELETE = "Delete";
     public static final String EXIT = "Exit";
 
-    public JList<String> localList;
-    public JList<String> remoteList;
-    public DefaultListModel<String> defLocalList, defRemoteList;
-    private JButton btnUpload;
-    private JButton btnDownload;
-    private JButton btnDelete;
-    private JButton exitButton;
+    private JList<String> localList;
+    private JList<String> remoteList;
+    private DefaultListModel<String> defLocalList, defRemoteList;
+    private UploadButton btnUpload;
+    private DownloadButton btnDownload;
+    private DeleteButton btnDelete;
+    private ExitButton exitButton;
 
     JScrollPane spLocalList, spRemoteList;
-    JLabel lblLocalList, lblRemoteList,lblSpacer;
-
+    JLabel lblLocalList, lblRemoteList, lblSpacer;
 
     public FrameUI() {
         super("Command Pattern - Example");
@@ -46,16 +50,16 @@ public class FrameUI extends JFrame {
         lblRemoteList = new JLabel("Remote List:");
         lblSpacer = new JLabel("         ");
 
-        btnUpload = new JButton(FrameUI.UPLOAD);
+        btnUpload = new UploadButton(FrameUI.UPLOAD, localList, remoteList);
         btnUpload.setMnemonic(KeyEvent.VK_U);
-        btnDownload = new JButton(FrameUI.DOWNLOAD);
+        btnDownload = new DownloadButton(FrameUI.DOWNLOAD, localList, remoteList);
         btnDownload.setMnemonic(KeyEvent.VK_N);
-        btnDelete = new JButton(FrameUI.DELETE);
+        btnDelete = new DeleteButton(FrameUI.DELETE, localList, remoteList);
         btnDelete.setMnemonic(KeyEvent.VK_D);
-        exitButton = new JButton(FrameUI.EXIT);
+        exitButton = new ExitButton(FrameUI.EXIT);
         exitButton.setMnemonic(KeyEvent.VK_X);
 
-        ButtonHandler objButtonHandler = new ButtonHandler(localList, remoteList);
+        ButtonHandler objButtonHandler = new ButtonHandler();
         btnUpload.addActionListener(objButtonHandler);
         btnDownload.addActionListener(objButtonHandler);
         btnDelete.addActionListener(objButtonHandler);
